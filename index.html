@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikhil Pradeep — SE Innovation Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --text: #f0eff5;
+    --muted: #888899;
+    --accent: #7c6af7;
+    --accent2: #3ec9a7;
+    --accent3: #f27c5a;
+    --accent4: #f5d67a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---- NOISE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* ---- HERO ---- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 2.5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent2);
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 .line2 {
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+  }
+
+  .tag {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--surface);
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .hero-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* Decorative grid lines */
+  .hero-grid {
+    position: absolute;
+    right: 0;
+    top: 10%;
+    bottom: 10%;
+    width: 40%;
+    background-image:
+      linear-gradient(rgba(124,106,247,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,106,247,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to left, rgba(0,0,0,0.5) 0%, transparent 80%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---- STATS ROW ---- */
+  .stats-bar {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2.5rem 5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-item {
+    background: var(--surface);
+    padding: 1.5rem 2rem;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; letter-spacing: 0.03em; }
+
+  /* ---- SECTION ---- */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* ---- CATEGORY FILTER ---- */
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .filter-btn {
+    font-size: 0.8rem;
+    padding: 0.4rem 1rem;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* ---- PROJECT GRID ---- */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--card-accent, var(--accent));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .project-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+    background: var(--surface2);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--card-icon-bg, rgba(124,106,247,0.12));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .card-badge {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 99px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .card-desc {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .card-stack {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .stack-chip {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+    color: var(--muted);
+    font-family: 'DM Sans', monospace;
+  }
+
+  .card-link {
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .card-link:hover { opacity: 1; }
+
+  /* Badge colours */
+  .badge-sales { background: rgba(124,106,247,0.15); color: #a89df9; }
+  .badge-ai { background: rgba(62,201,167,0.15); color: #3ec9a7; }
+  .badge-demo { background: rgba(242,124,90,0.15); color: #f27c5a; }
+  .badge-productivity { background: rgba(245,214,122,0.15); color: #f5d67a; }
+  .badge-career { background: rgba(180,130,230,0.15); color: #d0a8f5; }
+
+  /* ---- FEATURED PROJECT ---- */
+  .featured-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .featured-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .featured-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .featured-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .featured-desc {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .featured-visual {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    border: 1px solid var(--border);
+  }
+
+  .fv-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .fv-bar-fill {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--accent);
+    opacity: 0.8;
+  }
+
+  /* ---- ABOUT STRIP ---- */
+  .about-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-strip h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .about-strip p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .skill-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+
+  .skill-item span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p { font-size: 0.82rem; color: var(--muted); }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-links a {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text); }
+
+  /* hidden for filter */
+  .project-card.hidden { display: none; }
+
+  @media (max-width: 700px) {
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .featured-card { grid-template-columns: 1fr; }
+    .about-strip { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><span>N</span>ikhil Pradeep</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="https://github.com/nikhilgamer11" target="_blank">GitHub ↗</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-grid"></div>
+  <p class="hero-eyebrow">Senior Solutions Engineer · LearnUpon</p>
+  <h1>
+    Building AI tools<br>
+    <span class="line2">that close deals.</span>
+  </h1>
+  <p class="hero-sub">
+    I'm an SE at LearnUpon covering UK & Ireland enterprise. Outside of demos and discovery calls, I build internal AI tooling, sales assets, and automation to help my team move faster and win more.
+  </p>
+  <div class="hero-tags">
+    <div class="tag">LMS · LearnUpon</div>
+    <div class="tag">AI / Vibe Coding</div>
+    <div class="tag">Sales Engineering</div>
+    <div class="tag">Enterprise B2B</div>
+    <div class="tag">React · Vercel · GitHub Pages</div>
+  </div>
+  <a class="hero-cta" href="#projects">See what I've built →</a>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">24<span>+</span></div>
+    <div class="stat-label">Repos built</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span>~</span>0</div>
+    <div class="stat-label">Lines of code written by hand</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">7</div>
+    <div class="stat-label">Live production tools</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span>1</span></div>
+    <div class="stat-label">Goal: SE → CEO</div>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<section>
+  <div class="section-header">
+    <span class="section-label">01</span>
+    <h2 class="section-title">Featured build</h2>
+  </div>
+
+  <div class="featured-card">
+    <div>
+      <p class="featured-label">⭐ Flagship project</p>
+      <h3 class="featured-title">Cluppy — AI Knowledge Search</h3>
+      <p class="featured-desc">
+        A conversational AI tool that lets the SE team query LearnUpon's entire knowledge base in plain English. Built with Gemini 2.5 Flash, the LearnUpon Zendesk Search API, and deployed on Vercel. Presented at the LearnUpon internal hack day to a mixed business and technical audience.
+      </p>
+      <p class="featured-desc" style="margin-bottom: 0;">
+        Cuts pre-demo research time and surfaces the right answers mid-call, without leaving the browser.
+      </p>
+      <div style="margin-top: 1.5rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+        <span class="stack-chip">Gemini 2.5 Flash</span>
+        <span class="stack-chip">Zendesk API</span>
+        <span class="stack-chip">Vercel</span>
+        <span class="stack-chip">JavaScript</span>
+      </div>
+    </div>
+    <div class="featured-visual">
+      <p style="font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">SEARCH COVERAGE</p>
+      <div class="fv-bar"><span style="min-width:110px">Knowledge base</span><div class="fv-bar-fill" style="width: 92%; background: var(--accent);"></div><span>92%</span></div>
+      <div class="fv-bar"><span style="min-width:110px">API coverage</span><div class="fv-bar-fill" style="width: 78%; background: var(--accent2);"></div><span>78%</span></div>
+      <div class="fv-bar"><span style="min-width:110px">Avg response</span><div class="fv-bar-fill" style="width: 60%; background: var(--accent3);"></div><span>&lt;2s</span></div>
+      <p style="font-size: 0.75rem; color: var(--muted); margin-top: 1rem;">🚀 Live at cluppysearch.vercel.app</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="padding-top: 0;">
+  <div class="section-header">
+    <span class="section-label">02</span>
+    <h2 class="section-title">All projects</h2>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
+    <button class="filter-btn" onclick="filterCards('sales', this)">Sales tools</button>
+    <button class="filter-btn" onclick="filterCards('ai', this)">AI / Automation</button>
+    <button class="filter-btn" onclick="filterCards('demo', this)">Demo assets</button>
+    <button class="filter-btn" onclick="filterCards('productivity', this)">Productivity</button>
+    <button class="filter-btn" onclick="filterCards('career', this)">Career</button>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card" style="--card-accent: #7c6af7; --card-icon-bg: rgba(124,106,247,0.12);" data-cat="sales">
+      <div class="card-top">
+        <div class="card-icon">📊</div>
+        <span class="card-badge badge-sales">Sales tools</span>
+      </div>
+      <div class="card-title">SE Performance Tracker</div>
+      <div class="card-desc">GitHub Pages app backed by Google Sheets tracking demo scores across 7 dimensions including Value Selling. Gives the SE team a visible performance loop after every call.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">GitHub Pages</span><span class="stack-chip">Google Sheets</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/SE-tracker" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #3ec9a7; --card-icon-bg: rgba(62,201,167,0.12);" data-cat="ai">
+      <div class="card-top">
+        <div class="card-icon">🤖</div>
+        <span class="card-badge badge-ai">AI / Automation</span>
+      </div>
+      <div class="card-title">AI Demo Lab</div>
+      <div class="card-desc">An internal sandbox for exploring and stress-testing AI integrations relevant to prospects. Used to prototype LearnUpon Anywhere and Create+ scenarios before live demos.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">HTML</span><span class="stack-chip">JavaScript</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/aidemolab" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #f27c5a; --card-icon-bg: rgba(242,124,90,0.12);" data-cat="demo">
+      <div class="card-top">
+        <div class="card-icon">🎯</div>
+        <span class="card-badge badge-demo">Demo asset</span>
+      </div>
+      <div class="card-title">LUA Story — Anywhere Interactive</div>
+      <div class="card-desc">A 10-step animated SVG story tool demonstrating LearnUpon Anywhere. Built as a prospect-facing demo asset to show embedded learning experiences without requiring a full LMS instance.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">SVG</span><span class="stack-chip">Animation</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/LUA-STORY" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #f5d67a; --card-icon-bg: rgba(245,214,122,0.12);" data-cat="sales">
+      <div class="card-top">
+        <div class="card-icon">📈</div>
+        <span class="card-badge badge-sales">Sales tools</span>
+      </div>
+      <div class="card-title">ROI Calculator</div>
+      <div class="card-desc">Prospect-facing ROI calculator scoped to LearnUpon's value drivers. Helps AEs and SEs quantify the business case during late-stage conversations.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">HTML</span><span class="stack-chip">JavaScript</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/ROI-Calc" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #7c6af7; --card-icon-bg: rgba(124,106,247,0.12);" data-cat="sales">
+      <div class="card-top">
+        <div class="card-icon">⚖️</div>
+        <span class="card-badge badge-sales">Sales tools</span>
+      </div>
+      <div class="card-title">Deal Complexity Scorecard</div>
+      <div class="card-desc">Dark-themed wizard-style single HTML file for scoring deal complexity before assigning SE resource. Helps the team triage incoming opportunities quickly.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">Single HTML</span><span class="stack-chip">Wizard UI</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/Complexity-Score" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #3ec9a7; --card-icon-bg: rgba(62,201,167,0.12);" data-cat="ai">
+      <div class="card-top">
+        <div class="card-icon">🧠</div>
+        <span class="card-badge badge-ai">AI / Automation</span>
+      </div>
+      <div class="card-title">AI Assignment iFrame</div>
+      <div class="card-desc">An AI-powered learning assignment module designed to be embedded via iFrame inside an LMS. Demonstrates Create+ and AI-augmented course delivery in prospect demos.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">iFrame</span><span class="stack-chip">AI</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/AI-assignment-Iframe" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #f27c5a; --card-icon-bg: rgba(242,124,90,0.12);" data-cat="demo">
+      <div class="card-top">
+        <div class="card-icon">🏫</div>
+        <span class="card-badge badge-demo">Demo asset</span>
+      </div>
+      <div class="card-title">Stotles University Demo Site</div>
+      <div class="card-desc">Custom prospect demo environment built for the Stotles discovery. Embedded LearnUpon Anywhere with SQSSO flow in Lovable, giving the prospect a live feel of the product in their own brand context.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">Lovable</span><span class="stack-chip">SQSSO</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/Stotles-Universtiy-" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #d0a8f5; --card-icon-bg: rgba(180,130,230,0.12);" data-cat="productivity">
+      <div class="card-top">
+        <div class="card-icon">📅</div>
+        <span class="card-badge badge-productivity">Productivity</span>
+      </div>
+      <div class="card-title">Calendar Module</div>
+      <div class="card-desc">Google Calendar colour-coding and demo prep event generation via Apps Script. Auto-creates structured prep events before every prospect meeting based on deal data.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">Apps Script</span><span class="stack-chip">Google Cal</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/Calendar-Module" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #f5d67a; --card-icon-bg: rgba(245,214,122,0.12);" data-cat="sales">
+      <div class="card-top">
+        <div class="card-icon">🎮</div>
+        <span class="card-badge badge-sales">Sales tools</span>
+      </div>
+      <div class="card-title">SE Training Hub (Gamified)</div>
+      <div class="card-desc">A single HTML file SE team training hub for LearnUpon Anywhere, with pop-culture game sections and structured brand content sections. Used to onboard new SEs on LU Anywhere capabilities.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">HTML</span><span class="stack-chip">Gamified UX</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/learnuponanywhere-guide" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #7c6af7; --card-icon-bg: rgba(124,106,247,0.12);" data-cat="ai">
+      <div class="card-top">
+        <div class="card-icon">🌐</div>
+        <span class="card-badge badge-ai">AI / Automation</span>
+      </div>
+      <div class="card-title">LUA Anywhere Backend</div>
+      <div class="card-desc">Backend infrastructure supporting LearnUpon Anywhere embedding scenarios. Handles SQSSO, group membership, and API calls that underpin the prospect demo environments.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">API</span><span class="stack-chip">SQSSO</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/luanywhere-backend" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #3ec9a7; --card-icon-bg: rgba(62,201,167,0.12);" data-cat="sales">
+      <div class="card-top">
+        <div class="card-icon">🔍</div>
+        <span class="card-badge badge-sales">Sales tools</span>
+      </div>
+      <div class="card-title">Request Dashboard + Admin</div>
+      <div class="card-desc">Two-part Salesforce SE pipeline surface: a request dashboard for SEs to see unclaimed deals and an admin view for the SE manager to triage and assign. Reduces deal slippage from unacknowledged requests.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">Salesforce</span><span class="stack-chip">Dashboard</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/Request-Dashboard-Admin" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #f27c5a; --card-icon-bg: rgba(242,124,90,0.12);" data-cat="demo">
+      <div class="card-top">
+        <div class="card-icon">⭐</div>
+        <span class="card-badge badge-demo">Demo asset</span>
+      </div>
+      <div class="card-title">Course Score — Internal Pitch</div>
+      <div class="card-desc">Internal pitch page for a proposed "Content Score" LMS feature. Built to demonstrate how AI-generated quality scoring for learning content could work inside LearnUpon.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">HTML</span><span class="stack-chip">Product concept</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/Course-score" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #d0a8f5; --card-icon-bg: rgba(180,130,230,0.12);" data-cat="demo">
+      <div class="card-top">
+        <div class="card-icon">💡</div>
+        <span class="card-badge badge-demo">Demo asset</span>
+      </div>
+      <div class="card-title">LU Example — Demo Portal</div>
+      <div class="card-desc">A reference LearnUpon portal used as a clean demo environment. Configured with example courses, user groups, and reporting to support industry-specific discovery demos.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">LMS Config</span><span class="stack-chip">Demo env</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/LUExample" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #f5d67a; --card-icon-bg: rgba(245,214,122,0.12);" data-cat="productivity">
+      <div class="card-top">
+        <div class="card-icon">📋</div>
+        <span class="card-badge badge-productivity">Productivity</span>
+      </div>
+      <div class="card-title">CPD Tracker</div>
+      <div class="card-desc">Continuing Professional Development tracker built for SEs and internal teams. Logs learning activities, certifications, and skill development with a clean reporting interface.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">HTML</span><span class="stack-chip">Tracking</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/CPD-tracker" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #3ec9a7; --card-icon-bg: rgba(62,201,167,0.12);" data-cat="ai">
+      <div class="card-top">
+        <div class="card-icon">🧩</div>
+        <span class="card-badge badge-ai">AI / Automation</span>
+      </div>
+      <div class="card-title">Manager Scalability Demo</div>
+      <div class="card-desc">Demonstrates how LearnUpon handles manager hierarchy, portal invites, and group memberships at scale. Built to address a common enterprise objection around reporting chain complexity.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">API</span><span class="stack-chip">SCIM</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/Manager-scalability" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #7c6af7; --card-icon-bg: rgba(124,106,247,0.12);" data-cat="demo">
+      <div class="card-top">
+        <div class="card-icon">🔀</div>
+        <span class="card-badge badge-demo">Demo asset</span>
+      </div>
+      <div class="card-title">Branching Minds Demo</div>
+      <div class="card-desc">A branching scenario demo environment showcasing adaptive learning paths in LearnUpon. Used in demos where prospects want to see non-linear course progression and conditional logic.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">LMS Config</span><span class="stack-chip">Branching</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/branching-minds-demo" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #d0a8f5; --card-icon-bg: rgba(180,130,230,0.12);" data-cat="productivity">
+      <div class="card-top">
+        <div class="card-icon">✅</div>
+        <span class="card-badge badge-productivity">Productivity</span>
+      </div>
+      <div class="card-title">Grab & Go Testing</div>
+      <div class="card-desc">Quick-access test environment for validating LearnUpon configurations before prospect demos. Reduces the risk of a broken demo by giving SEs a rapid pre-flight checklist.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">HTML</span><span class="stack-chip">QA</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/Grabandgotesting" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #f27c5a; --card-icon-bg: rgba(242,124,90,0.12);" data-cat="career">
+      <div class="card-top">
+        <div class="card-icon">🚀</div>
+        <span class="card-badge badge-career">Career</span>
+      </div>
+      <div class="card-title">Career Ops</div>
+      <div class="card-desc">Forked and customised career operations tool for tracking applications, tailoring CVs, and managing outreach. Used personally for strategic career development toward broader leadership roles.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">React</span><span class="stack-chip">Personal</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/career-ops" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #f5d67a; --card-icon-bg: rgba(245,214,122,0.12);" data-cat="career">
+      <div class="card-top">
+        <div class="card-icon">🌐</div>
+        <span class="card-badge badge-career">Career</span>
+      </div>
+      <div class="card-title">My Second Website</div>
+      <div class="card-desc">Personal web presence and portfolio site. Used as a living showcase of skills, projects, and professional narrative for hiring managers and professional contacts.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">HTML</span><span class="stack-chip">Personal brand</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/mysecondwebsite" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" style="--card-accent: #3ec9a7; --card-icon-bg: rgba(62,201,167,0.12);" data-cat="productivity">
+      <div class="card-top">
+        <div class="card-icon">🎭</div>
+        <span class="card-badge badge-productivity">Productivity</span>
+      </div>
+      <div class="card-title">Playwright Automation</div>
+      <div class="card-desc">Browser automation scripts using Playwright. Used to automate repetitive SE admin tasks, test demo environments at scale, and reduce manual QA overhead before large prospect calls.</div>
+      <div class="card-footer">
+        <div class="card-stack"><span class="stack-chip">Playwright</span><span class="stack-chip">Node.js</span></div>
+        <a class="card-link" href="https://github.com/nikhilgamer11/playwright" target="_blank">Repo ↗</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="padding-top: 0;">
+  <div class="section-header">
+    <span class="section-label">03</span>
+    <h2 class="section-title">About me</h2>
+  </div>
+
+  <div class="about-strip">
+    <div>
+      <h3>SE who ships product</h3>
+      <p>
+        I'm an Enterprise Solutions Engineer at LearnUpon, covering UK & Ireland mid-market and enterprise. I'm embedded across the full sales cycle, from discovery and technical validation through to demo and close.
+      </p>
+      <br>
+      <p>
+        What sets me apart is that I build. Every tool here solves a real problem I or my team encountered. None of it required traditional engineering background. I use AI, Lovable, Vercel, and GitHub Pages to move from idea to deployed product in hours.
+      </p>
+      <br>
+      <p>
+        Long term, I'm building toward leadership and product strategy. The tooling habit is deliberate.
+      </p>
+    </div>
+    <div>
+      <div class="skill-grid">
+        <div class="skill-item">Enterprise SaaS Sales<span>8+ years, EMEA</span></div>
+        <div class="skill-item">LMS / L&D Technology<span>LearnUpon · Create+</span></div>
+        <div class="skill-item">AI Tooling<span>Gemini, Claude, Vercel</span></div>
+        <div class="skill-item">API & Integrations<span>REST · SCIM · SQSSO</span></div>
+        <div class="skill-item">Vibe Coding<span>Lovable · GitHub Pages</span></div>
+        <div class="skill-item">Sales Assets<span>PPTX · RFP · Battle cards</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built by Nikhil Pradeep · SE at LearnUpon · London</p>
+  <div class="footer-links">
+    <a href="https://github.com/nikhilgamer11" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/nikhilpradeep" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+function filterCards(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+</script>
+
+</body>
+</html>
